@@ -33,20 +33,26 @@ It wrote the code, ran away, and now the game is unplayable.
 
 Describe your fixed game in numbered steps so a reader can follow along without watching a video:
 
-1. <!-- Describe this step -->
-2. <!-- Describe this step -->
-3. <!-- Describe this step -->
-4. <!-- Describe this step -->
-5. <!-- Add more steps as needed -->
+1. Launch the app with `python -m streamlit run app.py` and pick a difficulty in the sidebar (Easy 1–20, Normal 1–100, Hard 1–200). The instructions and "Attempts left" update to match.
+2. Type a number into "Enter your guess" and click **Submit Guess 🚀**. The hint now points the correct way — "Go LOWER" when your guess is too high, "Go HIGHER" when it's too low.
+3. Keep guessing; the secret stays the same between submits, and your score drops by 5 for each wrong guess.
+4. Guess the secret to win — balloons appear, the score reflects how few attempts you used, and the game locks until you start over.
+5. Click **New Game 🔁** to fully reset (new secret in range, score back to 0, attempts and history cleared) and play again.
 
 **Screenshot** *(optional)*: <!-- Insert a screenshot of your fixed, winning game here -->
 
 ## 🧪 Test Results
 
 ```
-# Paste your pytest output here, e.g.:
-# pytest tests/
-# ========================= X passed in 0.XXs =========================
+$ python -m pytest tests/ -v
+============================= test session starts ==============================
+collected 3 items
+
+tests/test_game_logic.py::test_winning_guess PASSED                      [ 33%]
+tests/test_game_logic.py::test_guess_too_high PASSED                     [ 66%]
+tests/test_game_logic.py::test_guess_too_low PASSED                      [100%]
+
+============================== 3 passed in 0.01s ===============================
 ```
 
 ## 🚀 Stretch Features
